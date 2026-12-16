@@ -1,10 +1,13 @@
 
+import math
 import os
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from google.genai.errors import APIError
 
 
 # Load backend/.env regardless of the terminal's current directory.
@@ -27,11 +30,93 @@ EMBEDDING_DIMENSIONS = int(
     os.getenv("GEMINI_EMBEDDING_DIMENSIONS", "768")
 )
 
+if EMBEDDING_DIMENSIONS != 768:
+    raise RuntimeError(
+        "STHIRA AI requires exactly 768 embedding dimensions."
+    )
+
+MAX_RETRIES = 3
+RETRY_DELAYS = (0.5, 1.0)
+
 PREFERRED_GENERATION_MODELS = [
     "gemini-3.8-flash",
     "gemini-2.5-flash",
     "gemini-2.0-flash",
 ]
+
+
+def _is_temporary_error(exc: Exception) -> bool:
+    """Return True only for Gemini API 429 and 503 errors."""
+    if not isinstance(exc, APIError):
+        return False
+
+    status_code = getattr(exc, "code", None)
+
+    if status_code is None:
+        response = getattr(exc, "response", None)
+        status_code = getattr(response, "status_code", None)
+
+    try:
+        return int(status_code) in (429, 503)
+    except (TypeError, ValueError):
+        return False
+
+
+def _call_with_retries(operation):
+    """Retry temporary Gemini API failures with bounded backoff."""
+    for attempt in range(MAX_RETRIES):
+        try:
+            return operation()
+
+        except Exception as exc:
+            if not _is_temporary_error(exc):
+                raise
+
+            if attempt == MAX_RETRIES - 1:
+                raise
+
+            time.sleep(RETRY_DELAYS[attempt])
+
+
+def _validate_embedding(values) -> list[float]:
+    """Validate one embedding vector for Supabase pgvector."""
+    if values is None:
+        raise RuntimeError("Gemini returned an empty vector.")
+
+    vector = []
+
+    for value in values:
+        if isinstance(value, bool):
+            raise RuntimeError(
+                "Embedding contains a non-numeric boolean value."
+            )
+
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            raise RuntimeError(
+                "Embedding contains a non-numeric value."
+            )
+
+        if not math.isfinite(number):
+            raise RuntimeError(
+                "Embedding contains a non-finite value."
+            )
+
+        vector.append(number)
+
+    if len(vector) != EMBEDDING_DIMENSIONS:
+        raise RuntimeError(
+            f"Expected {EMBEDDING_DIMENSIONS} embedding dimensions, "
+            f"but received {len(vector)}."
+        )
+
+    if not any(value != 0.0 for value in vector):
+        raise RuntimeError(
+            "Embedding vector must not be all zeros."
+        )
+
+    return vector
 
 
 def discover_available_models() -> dict:
@@ -40,10 +125,14 @@ def discover_available_models() -> dict:
     The SDK model iterator handles subsequent pages.
     """
     try:
+        available_models = _call_with_retries(
+            lambda: list(client.models.list())
+        )
+
         generation_models = []
         embedding_models = []
 
-        for model in client.models.list():
+        for model in available_models:
             name = getattr(model, "name", None)
 
             if not name:
@@ -162,9 +251,11 @@ def generate_text(prompt: str) -> str:
     model = _select_generation_model()
 
     try:
-        response = client.models.generate_content(
-            model=model,
-            contents=prompt,
+        response = _call_with_retries(
+            lambda: client.models.generate_content(
+                model=model,
+                contents=prompt,
+            )
         )
 
         if not response.text:
@@ -182,30 +273,29 @@ def generate_text(prompt: str) -> str:
 
 
 def generate_embedding(text: str) -> list[float]:
-    """Generate one text embedding."""
+    """Generate one validated text embedding."""
     if not text or not text.strip():
         raise ValueError("Text to embed cannot be empty.")
 
     model = _select_embedding_model()
 
     try:
-        response = client.models.embed_content(
-            model=model,
-            contents=text,
-            config=types.EmbedContentConfig(
-                output_dimensionality=EMBEDDING_DIMENSIONS,
-            ),
+        response = _call_with_retries(
+            lambda: client.models.embed_content(
+                model=model,
+                contents=text,
+                config=types.EmbedContentConfig(
+                    output_dimensionality=EMBEDDING_DIMENSIONS,
+                ),
+            )
         )
 
         if not response.embeddings:
             raise RuntimeError("Gemini returned no embedding.")
 
-        values = response.embeddings[0].values
-
-        if not values:
-            raise RuntimeError("Gemini returned an empty vector.")
-
-        return list(values)
+        return _validate_embedding(
+            response.embeddings[0].values
+        )
 
     except Exception as exc:
         raise RuntimeError(
@@ -216,7 +306,7 @@ def generate_embedding(text: str) -> list[float]:
 def generate_embeddings(
     texts: list[str],
 ) -> list[list[float]]:
-    """Generate embeddings for multiple text inputs."""
+    """Generate validated batch embeddings in input order."""
     if not texts:
         return []
 
@@ -226,29 +316,31 @@ def generate_embeddings(
     model = _select_embedding_model()
 
     try:
-        response = client.models.embed_content(
-            model=model,
-            contents=texts,
-            config=types.EmbedContentConfig(
-                output_dimensionality=EMBEDDING_DIMENSIONS,
-            ),
+        response = _call_with_retries(
+            lambda: client.models.embed_content(
+                model=model,
+                contents=texts,
+                config=types.EmbedContentConfig(
+                    output_dimensionality=EMBEDDING_DIMENSIONS,
+                ),
+            )
         )
 
         if not response.embeddings:
             raise RuntimeError("Gemini returned no embeddings.")
 
-        vectors = [
-            list(embedding.values)
-            for embedding in response.embeddings
-        ]
-
-        if len(vectors) != len(texts):
+        if len(response.embeddings) != len(texts):
             raise RuntimeError(
                 "The number of returned embeddings does not "
                 "match the number of input texts."
             )
 
-        return vectors
+        # The Gemini batch response preserves the input order.
+        # Validate each returned vector without reordering it.
+        return [
+            _validate_embedding(embedding.values)
+            for embedding in response.embeddings
+        ]
 
     except Exception as exc:
         raise RuntimeError(
