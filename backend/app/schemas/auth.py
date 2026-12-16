@@ -1,0 +1,10 @@
+from uuid import UUID
+
+from pydantic import BaseModel
+
+
+class AuthenticatedUser(BaseModel):
+    id: UUID
+    email: str | None = None
+    full_name: str | None = None
+    email_verified: bool = False

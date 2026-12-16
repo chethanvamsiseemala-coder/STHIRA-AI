@@ -11,3 +11,49 @@ app.add_middleware(CORSMiddleware, allow_origins=[o.strip().rstrip("/") for o in
 @app.get("/api/v1/health")
 def health():
     return {"service":"STHIRA AI","status":"ok","round":1}
+
+# ==========================================
+# STHIRA AI - AUTHENTICATION ROUTES
+# ==========================================
+
+from app.api.auth import router as auth_router
+
+app.include_router(
+    auth_router,
+    prefix="/api/v1",
+)
+
+# ==========================================
+# STHIRA AI - USER PROFILE ROUTES
+# ==========================================
+
+from app.api.profile import router as profile_router
+
+app.include_router(
+    profile_router,
+    prefix="/api/v1",
+)
+
+# ==========================================
+# STHIRA AI - PROPERTY MANAGEMENT ROUTES
+# ==========================================
+
+from app.api.properties import router as properties_router
+
+app.include_router(
+    properties_router,
+    prefix="/api/v1",
+)
+
+# ==========================================
+# STHIRA AI - INVESTIGATION ROUTES
+# ==========================================
+
+from app.api.investigations import (
+    router as investigations_router,
+)
+
+app.include_router(
+    investigations_router,
+    prefix="/api/v1",
+)
