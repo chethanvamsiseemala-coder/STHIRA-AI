@@ -2,11 +2,11 @@
 
 import unittest
 
-from backend.app.verification.normalizer import convert_to_square_yards
-from backend.app.verification.property_matcher import match_property
-from backend.app.verification.comparison_engine import compare_documents
-from backend.app.verification.financial_engine import analyse_encumbrances
-from backend.app.connectors.source_registry import get_source_registry, get_source
+from app.verification.normalizer import convert_to_square_yards
+from app.verification.property_matcher import match_property
+from app.verification.comparison_engine import compare_documents
+from app.verification.financial_engine import analyse_encumbrances
+from app.connectors.source_registry import get_source_registry, get_source
 
 
 class NormalizerTests(unittest.TestCase):

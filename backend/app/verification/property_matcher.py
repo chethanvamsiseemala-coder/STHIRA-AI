@@ -1,6 +1,6 @@
 ﻿"""Compare property identifiers between a property record and document facts."""
 
-from backend.app.verification.normalizer import (
+from app.verification.normalizer import (
     normalize_location,
     normalize_registration_number,
     normalize_survey_number,

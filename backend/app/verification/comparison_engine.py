@@ -2,7 +2,7 @@
 
 from itertools import combinations
 
-from backend.app.verification.normalizer import (
+from app.verification.normalizer import (
     convert_to_square_yards,
     normalize_location,
     normalize_name,
