@@ -59,3 +59,6 @@ app.include_router(
 )
 from app.api.documents import router as documents_router
 app.include_router(documents_router, prefix="/api/v1")
+
+from app.api.document_reads import router as document_reads_router
+app.include_router(document_reads_router, prefix="/api/v1")
