@@ -215,13 +215,14 @@ def watermark_page(pdf_canvas, doc):
     pdf_canvas.restoreState()
 
 
-def generate_pdf(scenario_id, document, scenario):
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+def generate_pdf(scenario_id, document, scenario, output_dir=OUTPUT):
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     filename = (
         f"{scenario_id}_{document['document_id']}.pdf"
     )
-    path = OUTPUT / filename
+    path = output_dir / filename
     facts = document["facts"]
 
     styles = getSampleStyleSheet()
@@ -322,8 +323,9 @@ def generate_pdf(scenario_id, document, scenario):
     return path
 
 
-def run_all_demos():
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+def run_all_demos(output_dir=None):
+    output_dir = Path(output_dir) if output_dir is not None else OUTPUT
+    output_dir.mkdir(parents=True, exist_ok=True)
     manifest = {}
 
     for scenario_id, scenario in SCENARIOS.items():
@@ -333,10 +335,22 @@ def run_all_demos():
             scenario["investigation_type"],
         )
 
-        pdf_files = [
-            str(generate_pdf(scenario_id, doc, scenario).relative_to(ROOT))
-            for doc in scenario["documents"]
-        ]
+        pdf_files = []
+
+        for doc in scenario["documents"]:
+            pdf_path = generate_pdf(
+                scenario_id,
+                doc,
+                scenario,
+                output_dir=output_dir,
+            )
+
+            try:
+                display_path = pdf_path.relative_to(ROOT)
+            except ValueError:
+                display_path = pdf_path
+
+            pdf_files.append(str(display_path))
 
         manifest[scenario_id] = {
             "title": scenario["title"],
@@ -352,14 +366,14 @@ def run_all_demos():
             "synthetic_demo_only": True,
         }
 
-    manifest_path = OUTPUT / "round3c_demo_results.json"
+    manifest_path = output_dir / "round3c_demo_results.json"
     manifest_path.write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
 
     print("Round 3C demo generation completed.")
-    print(f"Output directory: {OUTPUT}")
+    print(f"Output directory: {output_dir}")
     print(f"Scenarios: {len(manifest)}")
     print(f"PDF files: {sum(len(x['pdf_files']) for x in manifest.values())}")
     print(f"Results manifest: {manifest_path}")
