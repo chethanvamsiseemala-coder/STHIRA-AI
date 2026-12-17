@@ -1,7 +1,7 @@
 ﻿
 """User-assisted government source verification for STHIRA AI."""
 
-from backend.app.connectors.source_registry import get_source
+from app.connectors.source_registry import get_source
 
 
 PROPERTY_SOURCE_MAP = {

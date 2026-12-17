@@ -1,17 +1,17 @@
 
 import unittest
 
-from backend.app.connectors.government_service import (
+from app.connectors.government_service import (
     get_applicable_sources,
     prepare_source_check,
 )
-from backend.app.verification.checklist_engine import (
+from app.verification.checklist_engine import (
     get_property_checklist,
 )
-from backend.app.verification.valuation_engine import (
+from app.verification.valuation_engine import (
     estimate_property_value,
 )
-from backend.app.reports.report_generator import (
+from app.reports.report_generator import (
     generate_investigation_report,
 )
 

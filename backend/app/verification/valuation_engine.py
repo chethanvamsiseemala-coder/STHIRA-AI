@@ -3,7 +3,7 @@
 
 from decimal import Decimal, InvalidOperation
 
-from backend.app.verification.normalizer import convert_to_square_yards
+from app.verification.normalizer import convert_to_square_yards
 
 
 def _to_decimal(value, field_name):
