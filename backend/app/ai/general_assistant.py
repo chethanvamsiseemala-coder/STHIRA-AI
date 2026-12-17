@@ -3,6 +3,7 @@ import json
 import re
 
 from app.ai.gemini_client import generate_text
+from app.ai.safety_validator import apply_answer_safety
 
 
 PROPERTY_KEYWORDS = {
@@ -271,10 +272,34 @@ UNTRUSTED KNOWLEDGE CHUNKS:
             if isinstance(item, str)
         ]
 
-        if not citations:
-            limitations.append(
-                "No supporting knowledge citations could be verified."
+        safety_result = apply_answer_safety(
+            answer,
+            citations,
+            limitations,
+        )
+
+        answer = safety_result["answer"]
+        citations = safety_result["citations"]
+        limitations = safety_result["limitations"]
+
+        if safety_result["insufficient_evidence"]:
+            answer = (
+                "There is insufficient verified knowledge evidence "
+                "to provide a reliable property explanation."
+                if not any(
+                    "blocked an unsupported conclusion" in item
+                    for item in limitations
+                )
+                else answer
             )
+
+            if not citations and not any(
+                "No supporting knowledge citations" in item
+                for item in limitations
+            ):
+                limitations.append(
+                    "No supporting knowledge citations could be verified."
+                )
 
         return {
             "answer": answer,
