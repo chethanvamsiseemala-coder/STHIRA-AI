@@ -216,6 +216,12 @@ export default function CreateInvestigation() {
           </div>
 
           <DocumentUploader investigationId={investigationId} />
+                  <Link
+                    to={`/investigations/${investigationId}`}
+                    className="inline-flex w-full items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-300/15"
+                  >
+                    Open Investigation Workspace
+                  </Link>
         </div>
       ) : (
         <form

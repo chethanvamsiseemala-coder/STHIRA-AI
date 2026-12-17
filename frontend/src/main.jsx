@@ -31,6 +31,7 @@ import Mortgage from "./pages/Mortgage";
 import History from "./pages/History";
 import Profile from "./pages/Profile";
 import CreateInvestigation from "./pages/CreateInvestigation";
+import InvestigationWorkspace from "./pages/InvestigationWorkspace";
 
 // Temporary dashboard placeholder
 
@@ -52,6 +53,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/investigate" element={<CreateInvestigation />} />
+            <Route path="/investigations/:investigationId" element={<InvestigationWorkspace />} />
             <Route path="/general-query" element={<GeneralQuery />} />
             <Route
   path="/land-credibility"
