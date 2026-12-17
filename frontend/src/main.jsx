@@ -30,18 +30,10 @@ import TaxDetails from "./pages/TaxDetails";
 import Mortgage from "./pages/Mortgage";
 import History from "./pages/History";
 import Profile from "./pages/Profile";
+import CreateInvestigation from "./pages/CreateInvestigation";
 
 // Temporary dashboard placeholder
 
-// Temporary investigation page placeholders
-function Placeholder({ title }) {
-  return (
-    <main className="min-h-screen bg-[#050A14] p-8 text-white">
-      <h1 className="text-3xl font-bold">STHIRA AI</h1>
-      <p className="mt-3 text-slate-400">{title}</p>
-    </main>
-  );
-}
 
 function App() {
   return (
@@ -59,7 +51,7 @@ function App() {
           {/* Protected routes */}
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/investigate" element={<Placeholder title="Investigate" />} />
+            <Route path="/investigate" element={<CreateInvestigation />} />
             <Route path="/general-query" element={<GeneralQuery />} />
             <Route
   path="/land-credibility"
@@ -76,7 +68,6 @@ function App() {
             <Route path="/mortgage" element={<Mortgage />} />
             <Route path="/history" element={<History />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/dashboard" element={<Dashboard />} />
           </Route>
         </Routes>
       </BrowserRouter>

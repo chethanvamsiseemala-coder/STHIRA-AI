@@ -122,6 +122,10 @@ export default function ForgotPassword() {
             </div>
           )}
 
+          <p className="text-center text-xs leading-5 text-slate-500">
+            Didn't receive the email? Check your Spam or Junk folder.
+          </p>
+
           <button
             type="submit"
             disabled={loading}

@@ -139,9 +139,11 @@ export default function InvestigationLayout({
                 </div>
 
                 <p className="mt-2 text-xs leading-6 text-slate-500">
-                  Keep relevant property documents ready. Upload controls
-                  will be added to modules that require document submission.
-                </p>
+  Keep relevant property documents ready. Upload supporting
+  documents after creating your investigation. STHIRA AI will
+  display processing status and information extracted from
+  submitted documents.
+</p>
               </div>
             </aside>
           </div>
