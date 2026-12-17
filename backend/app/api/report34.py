@@ -11,6 +11,8 @@ from app.verification.checklist_engine import (
     get_property_checklist
 )
 
+from app.verification.valuation_engine import estimate_property_value
+
 router = APIRouter(
     prefix="/investigations",
     tags=["Investigation reports"],
@@ -51,6 +53,24 @@ async def download_report(
         if action and action not in recommendations:
             recommendations.append(action)
 
+    valuation = {
+        "status": "not_calculated",
+        "reason": "Required extent or area unit not supplied.",
+    }
+
+    if prop.get("extent") is not None and prop.get("extent_unit"):
+        try:
+            valuation = estimate_property_value(
+                extent=prop["extent"],
+                extent_unit=prop["extent_unit"],
+                asking_price=prop.get("asking_price"),
+            )
+        except (ValueError, TypeError) as exc:
+            valuation = {
+                "status": "not_calculated",
+                "reason": str(exc),
+            }
+
     report_data = {
         "report_id": case,
         "property": prop,
@@ -66,7 +86,7 @@ async def download_report(
         "checklist": get_property_checklist(
             prop["property_type"]
         )["checklist"],
-        "valuation": {},
+        "valuation": valuation,
         "evidence": list(dict.fromkeys(evidence)),
         "recommendations": recommendations,
     }

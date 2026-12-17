@@ -6,9 +6,7 @@ from app.api.processing import identity
 from app.services.investigation_service import get_investigation
 from app.database.supabase_client import SupabaseClient
 from app.core.config import settings
-from app.verification.property_matcher import match_property
-from app.verification.comparison_engine import compare_documents
-from app.verification.financial_engine import analyse_encumbrances
+from app.verification.verification_pipeline import run_verification
 from app.verification.checklist_engine import get_property_checklist
 from app.connectors.government_service import PROPERTY_SOURCE_MAP, prepare_source_check
 
@@ -21,7 +19,7 @@ IDENT = {"district","mandal","village","state","survey_number","subdivision",
          "registration_number","registration_year"}
 
 
-def review(prop, docs, facts):
+def review(prop, docs, facts, *, include_summary=False):
     by_id = {d["id"]:dict(document_id=d["id"], document_type=d.get("document_type") or d["id"],
                           facts={}) for d in docs}
     refs = []
@@ -44,16 +42,18 @@ def review(prop, docs, facts):
             refs.append(dict(document_id=did, field=field, page_number=row["page_number"],
                              quote=row["supporting_quote"]))
     items = list(by_id.values())
+    pipeline = run_verification(prop, items, prop["property_type"])
     results = []
-    for d in items:
-        m = match_property(prop,d["facts"])
+    for m in pipeline["property_matching"]:
         results.append(dict(category="property_identity",field="identifiers",
             title="Property identifiers compared with submitted details",status=m["status"],
             severity="high" if m["conflicting_fields"] else "info", explanation=m["explanation"],
             recommended_action="Review conflicting and missing identifiers against original records.",
-            document_ids=[d["document_id"]], comparison=m))
-    results.extend(compare_documents(items))
-    results.extend(analyse_encumbrances(items))
+            document_ids=[m["document_id"]], comparison={
+                k:v for k,v in m.items()
+                if k not in ("document_id","document_type","source_references")
+            }))
+    results.extend(pipeline["verification_findings"])
     output = []
     for r in results:
         field, raw = r["field"],r["status"]
@@ -74,6 +74,20 @@ def review(prop, docs, facts):
         output.append({**{k:r[k] for k in ("category","field","severity","title","explanation","recommended_action")},
                        "status":status,"details":dict(engine_status=raw,document_ids=ids,
                             evidence=evidence,comparison=r.get("comparison"))})
+    if include_summary:
+        summary = {
+            key: pipeline[key]
+            for key in (
+                "missing_evidence",
+                "checklist",
+                "valuation",
+                "government_verification_requirements",
+                "recommended_next_steps",
+                "limitations",
+                "live_government_retrieval_performed",
+            )
+        }
+        return output, summary
     return output
 
 
@@ -104,7 +118,8 @@ async def property_data(ctx=Depends(context)):
         raise HTTPException(409,"Investigation needs a linked property.")
     rows = await db.select(table="properties",params={"id":f"eq.{pid}","user_id":f"eq.{uid}",
         "select":"property_type,state,district,mandal,village,locality,survey_number,subdivision,"
-                 "registration_number,registration_year,lpm_number,sro_name"})
+                 "registration_number,registration_year,lpm_number,sro_name,"
+                 "extent,extent_unit,asking_price"})
     if not rows:
         raise HTTPException(404,"Property unavailable")
     return rows[0]
@@ -136,10 +151,10 @@ async def verify(ctx=Depends(context),prop=Depends(property_data)):
         "select":"document_id,field_name,raw_value,page_number,supporting_quote","limit":"901"})
     if len(facts)>900:
         raise HTTPException(409,"Too many extracted fields for one review.")
-    rows = review(prop,docs,facts)
+    rows, summary = review(prop,docs,facts,include_summary=True)
     await save(uid,case,rows)
     return dict(investigation_id=case,documents_reviewed=len(docs),cross_document=len(docs)>1,
-                findings=rows,notice=NOTICE)
+                findings=rows,notice=NOTICE,**summary)
 
 
 @router.get("/{investigation_id}/findings")
