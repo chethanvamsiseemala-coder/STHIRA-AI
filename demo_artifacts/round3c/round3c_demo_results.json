@@ -1,0 +1,1505 @@
+{
+  "scenario_1_matching": {
+    "title": "Matching property documents",
+    "registration_input": {
+      "state": "Andhra Pradesh",
+      "district": "Krishna",
+      "mandal": "Penamaluru",
+      "village": "Yanamalakuduru",
+      "survey_number": "123/2",
+      "subdivision": "A",
+      "registration_number": "SYN-2025-001",
+      "registration_year": 2025,
+      "extent": 200,
+      "extent_unit": "sq yards"
+    },
+    "document_ids": [
+      "S1-DOC-001",
+      "S1-DOC-002"
+    ],
+    "pdf_files": [
+      "demo_artifacts\\round3c\\scenario_1_matching_S1-DOC-001.pdf",
+      "demo_artifacts\\round3c\\scenario_1_matching_S1-DOC-002.pdf"
+    ],
+    "expected_findings": [
+      "Property identifiers should match.",
+      "No survey, village or extent conflict should be reported.",
+      "No legal ownership guarantee is produced.",
+      "Government checks remain user-assisted."
+    ],
+    "expected_actions": [
+      "Review original registered sale deed.",
+      "Obtain current official encumbrance certificate.",
+      "Complete applicable government checks.",
+      "Have title continuity reviewed by a qualified professional."
+    ],
+    "ai_chat_questions": [
+      "Do the two documents identify the same survey number?",
+      "Which property details match across these documents?",
+      "What official checks are still pending?"
+    ],
+    "actual_pipeline_result": {
+      "investigation_type": "open_plot",
+      "property_matching": [
+        {
+          "document_id": "S1-DOC-001",
+          "document_type": "sale_deed",
+          "status": "verified_match",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "survey_number",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [],
+          "missing_fields": [],
+          "explanation": "The survey number, district, and village match. This is an identifier match only, not verification of legal ownership.",
+          "source_references": [
+            {
+              "document_id": "S1-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "document_id": "S1-DOC-002",
+          "document_type": "property_record",
+          "status": "verified_match",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "survey_number",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [],
+          "missing_fields": [],
+          "explanation": "The survey number, district, and village match. This is an identifier match only, not verification of legal ownership.",
+          "source_references": [
+            {
+              "document_id": "S1-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "conflicting_information": [],
+      "missing_evidence": [
+        {
+          "field": "encumbrance_evidence",
+          "reason": "No mortgage or release entries were supplied.",
+          "recommended_action": "Obtain and review an up-to-date encumbrance certificate."
+        }
+      ],
+      "financial_observations": [],
+      "verification_findings": [],
+      "checklist": {
+        "property_type": "open_plot",
+        "total_items": 6,
+        "checklist": [
+          {
+            "item_id": "title",
+            "title": "Parent land title",
+            "description": "Review title documents and ownership chain.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "layout",
+            "title": "Approved layout",
+            "description": "Verify layout approval with the competent authority.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "conversion",
+            "title": "Land conversion",
+            "description": "Check conversion from agricultural use where applicable.",
+            "applicability": "conditional",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "survey",
+            "title": "Survey and boundaries",
+            "description": "Match plot, survey number, subdivision and boundaries.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "restrictions",
+            "title": "Land restrictions",
+            "description": "Check prohibited-list and applicable restrictions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "encumbrance",
+            "title": "Encumbrance certificate",
+            "description": "Review available registered transactions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          }
+        ],
+        "disclaimer": "Checklist guidance only. Items marked not_searched have not been verified. Conditional items depend on property-specific facts and applicable law."
+      },
+      "valuation": {
+        "status": "calculated",
+        "result": {
+          "area": 200.0,
+          "area_unit": "sq yards",
+          "area_sq_yards": 200.0,
+          "currency": "INR",
+          "rate_unit": "INR per square yard",
+          "guideline_value": null,
+          "asking_price": null,
+          "asking_rate_per_sq_yard": null,
+          "comparable_count": 0,
+          "estimated_market_value": null,
+          "market_rate_per_sq_yard": null,
+          "limitations": [
+            "Guideline rates and asking prices must be supplied by the user.",
+            "This calculation does not retrieve official government rates.",
+            "Comparable transactions must be independently verified.",
+            "This is an indicative calculation, not a certified valuation.",
+            "Apartment built-up area and undivided land share require separate treatment and must not be treated as interchangeable."
+          ]
+        }
+      },
+      "government_verification_requirements": [
+        {
+          "source_id": "ap_meebhoomi",
+          "source_name": "MeeBhoomi - Andhra Pradesh Land Records",
+          "official_url": "https://meebhoomi.ap.gov.in/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_igrs",
+          "source_name": "Andhra Pradesh Registration and Stamps Department",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "registration_number",
+            "registration_year",
+            "sro"
+          ],
+          "missing_identifiers": [
+            "sro"
+          ],
+          "provided_identifiers": {
+            "registration_number": "SYN-2025-001",
+            "registration_year": 2025
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_encumbrance_certificate",
+          "source_name": "Andhra Pradesh Encumbrance Certificate",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "sro",
+            "village",
+            "survey_number",
+            "document_number",
+            "date_range"
+          ],
+          "missing_identifiers": [
+            "sro",
+            "document_number",
+            "date_range"
+          ],
+          "provided_identifiers": {
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_section_22a",
+          "source_name": "Section 22-A Prohibited Properties - West Godavari",
+          "official_url": "https://westgodavari.ap.gov.in/prohibited-properties-u-s-22a-registration/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_apdpms",
+          "source_name": "Andhra Pradesh Development Permission Management System",
+          "official_url": "https://portal.apdpms.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "missing_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_rera",
+          "source_name": "Andhra Pradesh Real Estate Regulatory Authority",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "missing_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_municipal_tax",
+          "source_name": "Andhra Pradesh Commissioner and Director of Municipal Administration",
+          "official_url": "https://cdma.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "missing_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ecourts",
+          "source_name": "eCourts - Andhra Pradesh District Courts",
+          "official_url": "https://ecourts.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "missing_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        }
+      ],
+      "recommended_next_steps": [
+        "Collect the missing property identifiers, ownership details and supporting documents.",
+        "Complete the listed government checks through the applicable official channels.",
+        "Have legal ownership, title continuity and unresolved legal issues reviewed by a qualified professional."
+      ],
+      "limitations": [
+        "No live government retrieval was performed by this pipeline.",
+        "Government checks are prepared for user-assisted verification.",
+        "Document extraction and identifier matching do not establish legal ownership.",
+        "Missing evidence is not proof that a legal or financial issue exists.",
+        "A missing mortgage release entry does not establish that a mortgage remains active.",
+        "Valuation is indicative and depends only on supplied inputs; it is not a certified valuation.",
+        "Findings require review against original documents and authoritative records."
+      ],
+      "live_government_retrieval_performed": false
+    },
+    "synthetic_demo_only": true
+  },
+  "scenario_2_conflicting": {
+    "title": "Conflicting survey, owner and extent",
+    "registration_input": {
+      "state": "Andhra Pradesh",
+      "district": "Krishna",
+      "mandal": "Penamaluru",
+      "village": "Yanamalakuduru",
+      "survey_number": "123/2",
+      "subdivision": "A",
+      "registration_number": "SYN-2025-001",
+      "registration_year": 2025,
+      "extent": 200,
+      "extent_unit": "sq yards"
+    },
+    "document_ids": [
+      "S2-DOC-001",
+      "S2-DOC-002"
+    ],
+    "pdf_files": [
+      "demo_artifacts\\round3c\\scenario_2_conflicting_S2-DOC-001.pdf",
+      "demo_artifacts\\round3c\\scenario_2_conflicting_S2-DOC-002.pdf"
+    ],
+    "expected_findings": [
+      "Survey number conflict should be reported.",
+      "Extent conflict should be reported.",
+      "Different owner_name should be reported as different_name because the documents have the same date.",
+      "The second document should show a property identifier discrepancy.",
+      "No automatic fraud conclusion should be made."
+    ],
+    "expected_actions": [
+      "Compare the original registered documents.",
+      "Verify the survey number and subdivision against official land records.",
+      "Review the party names and supporting identity documents.",
+      "Confirm the extent and boundaries using authoritative records.",
+      "Seek qualified legal review before proceeding."
+    ],
+    "ai_chat_questions": [
+      "Which survey numbers conflict?",
+      "Why is the owner name difference flagged?",
+      "How different are the two stated extents?",
+      "What should I verify before proceeding with registration?"
+    ],
+    "actual_pipeline_result": {
+      "investigation_type": "open_plot",
+      "property_matching": [
+        {
+          "document_id": "S2-DOC-001",
+          "document_type": "sale_deed",
+          "status": "verified_match",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "survey_number",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [],
+          "missing_fields": [],
+          "explanation": "The survey number, district, and village match. This is an identifier match only, not verification of legal ownership.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "document_id": "S2-DOC-002",
+          "document_type": "property_record",
+          "status": "discrepancy",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [
+            "survey_number"
+          ],
+          "missing_fields": [],
+          "explanation": "One or more property identifiers conflict. The records must not be treated as the same property without further review.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "conflicting_information": [
+        {
+          "document_id": "S2-DOC-002",
+          "conflicting_fields": [
+            "survey_number"
+          ],
+          "status": "discrepancy",
+          "explanation": "One or more property identifiers conflict. The records must not be treated as the same property without further review."
+        },
+        {
+          "category": "property_identity",
+          "field": "survey_number",
+          "status": "conflict",
+          "severity": "high",
+          "title": "Different survey number",
+          "explanation": "The documents contain conflicting survey_number identifiers.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Check the original survey records and confirm whether the documents concern the same land parcel.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "extent",
+          "field": "extent",
+          "status": "conflict",
+          "severity": "moderate",
+          "title": "Different land extents",
+          "explanation": "The converted land extents differ by more than 0.01 square yards. This may reflect a changed transaction extent or a document discrepancy.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original extent descriptions and confirm whether the documents cover the same parcel.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "party_details",
+          "field": "owner_name",
+          "status": "different_name",
+          "severity": "low",
+          "title": "Different owner name",
+          "explanation": "The same party role has different name text in documents dated the same day. Spelling, initials, or formatting may explain the difference.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original names and supporting identity documents; do not treat this difference alone as fraud.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "party_details",
+          "field": "seller_name",
+          "status": "different_name",
+          "severity": "low",
+          "title": "Different seller name",
+          "explanation": "The same party role has different name text in documents dated the same day. Spelling, initials, or formatting may explain the difference.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original names and supporting identity documents; do not treat this difference alone as fraud.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "missing_evidence": [
+        {
+          "field": "encumbrance_evidence",
+          "reason": "No mortgage or release entries were supplied.",
+          "recommended_action": "Obtain and review an up-to-date encumbrance certificate."
+        }
+      ],
+      "financial_observations": [],
+      "verification_findings": [
+        {
+          "category": "property_identity",
+          "field": "survey_number",
+          "status": "conflict",
+          "severity": "high",
+          "title": "Different survey number",
+          "explanation": "The documents contain conflicting survey_number identifiers.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Check the original survey records and confirm whether the documents concern the same land parcel.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "extent",
+          "field": "extent",
+          "status": "conflict",
+          "severity": "moderate",
+          "title": "Different land extents",
+          "explanation": "The converted land extents differ by more than 0.01 square yards. This may reflect a changed transaction extent or a document discrepancy.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original extent descriptions and confirm whether the documents cover the same parcel.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "party_details",
+          "field": "owner_name",
+          "status": "different_name",
+          "severity": "low",
+          "title": "Different owner name",
+          "explanation": "The same party role has different name text in documents dated the same day. Spelling, initials, or formatting may explain the difference.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original names and supporting identity documents; do not treat this difference alone as fraud.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "category": "party_details",
+          "field": "seller_name",
+          "status": "different_name",
+          "severity": "low",
+          "title": "Different seller name",
+          "explanation": "The same party role has different name text in documents dated the same day. Spelling, initials, or formatting may explain the difference.",
+          "document_ids": [
+            "S2-DOC-001",
+            "S2-DOC-002"
+          ],
+          "evidence": [
+            {
+              "document_id": "S2-DOC-001",
+              "details": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "details": "Synthetic sample; not an official record."
+            }
+          ],
+          "recommended_action": "Review the original names and supporting identity documents; do not treat this difference alone as fraud.",
+          "source_references": [
+            {
+              "document_id": "S2-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            },
+            {
+              "document_id": "S2-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "checklist": {
+        "property_type": "open_plot",
+        "total_items": 6,
+        "checklist": [
+          {
+            "item_id": "title",
+            "title": "Parent land title",
+            "description": "Review title documents and ownership chain.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "layout",
+            "title": "Approved layout",
+            "description": "Verify layout approval with the competent authority.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "conversion",
+            "title": "Land conversion",
+            "description": "Check conversion from agricultural use where applicable.",
+            "applicability": "conditional",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "survey",
+            "title": "Survey and boundaries",
+            "description": "Match plot, survey number, subdivision and boundaries.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "restrictions",
+            "title": "Land restrictions",
+            "description": "Check prohibited-list and applicable restrictions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "encumbrance",
+            "title": "Encumbrance certificate",
+            "description": "Review available registered transactions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          }
+        ],
+        "disclaimer": "Checklist guidance only. Items marked not_searched have not been verified. Conditional items depend on property-specific facts and applicable law."
+      },
+      "valuation": {
+        "status": "calculated",
+        "result": {
+          "area": 200.0,
+          "area_unit": "sq yards",
+          "area_sq_yards": 200.0,
+          "currency": "INR",
+          "rate_unit": "INR per square yard",
+          "guideline_value": null,
+          "asking_price": null,
+          "asking_rate_per_sq_yard": null,
+          "comparable_count": 0,
+          "estimated_market_value": null,
+          "market_rate_per_sq_yard": null,
+          "limitations": [
+            "Guideline rates and asking prices must be supplied by the user.",
+            "This calculation does not retrieve official government rates.",
+            "Comparable transactions must be independently verified.",
+            "This is an indicative calculation, not a certified valuation.",
+            "Apartment built-up area and undivided land share require separate treatment and must not be treated as interchangeable."
+          ]
+        }
+      },
+      "government_verification_requirements": [
+        {
+          "source_id": "ap_meebhoomi",
+          "source_name": "MeeBhoomi - Andhra Pradesh Land Records",
+          "official_url": "https://meebhoomi.ap.gov.in/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_igrs",
+          "source_name": "Andhra Pradesh Registration and Stamps Department",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "registration_number",
+            "registration_year",
+            "sro"
+          ],
+          "missing_identifiers": [
+            "sro"
+          ],
+          "provided_identifiers": {
+            "registration_number": "SYN-2025-001",
+            "registration_year": 2025
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_encumbrance_certificate",
+          "source_name": "Andhra Pradesh Encumbrance Certificate",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "sro",
+            "village",
+            "survey_number",
+            "document_number",
+            "date_range"
+          ],
+          "missing_identifiers": [
+            "sro",
+            "document_number",
+            "date_range"
+          ],
+          "provided_identifiers": {
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_section_22a",
+          "source_name": "Section 22-A Prohibited Properties - West Godavari",
+          "official_url": "https://westgodavari.ap.gov.in/prohibited-properties-u-s-22a-registration/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_apdpms",
+          "source_name": "Andhra Pradesh Development Permission Management System",
+          "official_url": "https://portal.apdpms.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "missing_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_rera",
+          "source_name": "Andhra Pradesh Real Estate Regulatory Authority",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "missing_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_municipal_tax",
+          "source_name": "Andhra Pradesh Commissioner and Director of Municipal Administration",
+          "official_url": "https://cdma.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "missing_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ecourts",
+          "source_name": "eCourts - Andhra Pradesh District Courts",
+          "official_url": "https://ecourts.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "missing_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        }
+      ],
+      "recommended_next_steps": [
+        "Review conflicting identifiers and document differences against the original records.",
+        "Collect the missing property identifiers, ownership details and supporting documents.",
+        "Complete the listed government checks through the applicable official channels.",
+        "Have legal ownership, title continuity and unresolved legal issues reviewed by a qualified professional."
+      ],
+      "limitations": [
+        "No live government retrieval was performed by this pipeline.",
+        "Government checks are prepared for user-assisted verification.",
+        "Document extraction and identifier matching do not establish legal ownership.",
+        "Missing evidence is not proof that a legal or financial issue exists.",
+        "A missing mortgage release entry does not establish that a mortgage remains active.",
+        "Valuation is indicative and depends only on supplied inputs; it is not a certified valuation.",
+        "Findings require review against original documents and authoritative records."
+      ],
+      "live_government_retrieval_performed": false
+    },
+    "synthetic_demo_only": true
+  },
+  "scenario_3_mortgage": {
+    "title": "Mortgage without supplied release evidence",
+    "registration_input": {
+      "state": "Andhra Pradesh",
+      "district": "Krishna",
+      "mandal": "Penamaluru",
+      "village": "Yanamalakuduru",
+      "survey_number": "123/2",
+      "subdivision": "A",
+      "registration_number": "SYN-2025-001",
+      "registration_year": 2025,
+      "extent": 200,
+      "extent_unit": "sq yards"
+    },
+    "document_ids": [
+      "S3-DOC-001",
+      "S3-DOC-002"
+    ],
+    "pdf_files": [
+      "demo_artifacts\\round3c\\scenario_3_mortgage_S3-DOC-001.pdf",
+      "demo_artifacts\\round3c\\scenario_3_mortgage_S3-DOC-002.pdf"
+    ],
+    "expected_findings": [
+      "A mortgage observation should be generated.",
+      "Status should include release_evidence_not_found.",
+      "Absence of a release entry must not be described as proof that the mortgage is active.",
+      "No real lender or government record has been checked."
+    ],
+    "expected_actions": [
+      "Obtain an up-to-date official encumbrance certificate.",
+      "Verify the mortgage reference with the relevant lender.",
+      "Request and inspect any registered release or satisfaction document.",
+      "Have a qualified professional review the liability before proceeding."
+    ],
+    "ai_chat_questions": [
+      "What mortgage reference appears in the supplied documents?",
+      "Was a corresponding release entry supplied?",
+      "Does missing release evidence prove the mortgage is active?",
+      "What documents should I obtain next?"
+    ],
+    "actual_pipeline_result": {
+      "investigation_type": "open_plot",
+      "property_matching": [
+        {
+          "document_id": "S3-DOC-001",
+          "document_type": "sale_deed",
+          "status": "verified_match",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "survey_number",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [],
+          "missing_fields": [],
+          "explanation": "The survey number, district, and village match. This is an identifier match only, not verification of legal ownership.",
+          "source_references": [
+            {
+              "document_id": "S3-DOC-001",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        },
+        {
+          "document_id": "S3-DOC-002",
+          "document_type": "mortgage_record",
+          "status": "verified_match",
+          "matched_fields": [
+            "state",
+            "district",
+            "mandal",
+            "village",
+            "survey_number",
+            "subdivision",
+            "registration_number",
+            "registration_year"
+          ],
+          "conflicting_fields": [],
+          "missing_fields": [],
+          "explanation": "The survey number, district, and village match. This is an identifier match only, not verification of legal ownership.",
+          "source_references": [
+            {
+              "document_id": "S3-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "conflicting_information": [],
+      "missing_evidence": [],
+      "financial_observations": [
+        {
+          "category": "encumbrance",
+          "field": "mortgage_release",
+          "status": "release_evidence_not_found",
+          "severity": "high",
+          "title": "Mortgage entry has no matching release evidence",
+          "explanation": "A mortgage entry was supplied, but no release entry with a matching reference and complete property identity was found. This does not by itself establish that the mortgage remains active.",
+          "document_ids": [
+            "S3-DOC-002"
+          ],
+          "evidence": "Synthetic mortgage entry for demo only.",
+          "recommended_action": "Obtain an up-to-date encumbrance certificate and verify the mortgage and any release with the registration authority."
+        }
+      ],
+      "verification_findings": [
+        {
+          "category": "encumbrance",
+          "field": "mortgage_release",
+          "status": "release_evidence_not_found",
+          "severity": "high",
+          "title": "Mortgage entry has no matching release evidence",
+          "explanation": "A mortgage entry was supplied, but no release entry with a matching reference and complete property identity was found. This does not by itself establish that the mortgage remains active.",
+          "document_ids": [
+            "S3-DOC-002"
+          ],
+          "evidence": "Synthetic mortgage entry for demo only.",
+          "recommended_action": "Obtain an up-to-date encumbrance certificate and verify the mortgage and any release with the registration authority.",
+          "source_references": [
+            {
+              "document_id": "S3-DOC-002",
+              "page_number": 1,
+              "quotation": "SYNTHETIC DEMO DATA — illustrative document content.",
+              "supporting_evidence": "Synthetic sample; not an official record."
+            }
+          ]
+        }
+      ],
+      "checklist": {
+        "property_type": "open_plot",
+        "total_items": 6,
+        "checklist": [
+          {
+            "item_id": "title",
+            "title": "Parent land title",
+            "description": "Review title documents and ownership chain.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "layout",
+            "title": "Approved layout",
+            "description": "Verify layout approval with the competent authority.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "conversion",
+            "title": "Land conversion",
+            "description": "Check conversion from agricultural use where applicable.",
+            "applicability": "conditional",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "survey",
+            "title": "Survey and boundaries",
+            "description": "Match plot, survey number, subdivision and boundaries.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "restrictions",
+            "title": "Land restrictions",
+            "description": "Check prohibited-list and applicable restrictions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          },
+          {
+            "item_id": "encumbrance",
+            "title": "Encumbrance certificate",
+            "description": "Review available registered transactions.",
+            "applicability": "required",
+            "status": "not_searched",
+            "evidence": [],
+            "notes": null
+          }
+        ],
+        "disclaimer": "Checklist guidance only. Items marked not_searched have not been verified. Conditional items depend on property-specific facts and applicable law."
+      },
+      "valuation": {
+        "status": "calculated",
+        "result": {
+          "area": 200.0,
+          "area_unit": "sq yards",
+          "area_sq_yards": 200.0,
+          "currency": "INR",
+          "rate_unit": "INR per square yard",
+          "guideline_value": null,
+          "asking_price": null,
+          "asking_rate_per_sq_yard": null,
+          "comparable_count": 0,
+          "estimated_market_value": null,
+          "market_rate_per_sq_yard": null,
+          "limitations": [
+            "Guideline rates and asking prices must be supplied by the user.",
+            "This calculation does not retrieve official government rates.",
+            "Comparable transactions must be independently verified.",
+            "This is an indicative calculation, not a certified valuation.",
+            "Apartment built-up area and undivided land share require separate treatment and must not be treated as interchangeable."
+          ]
+        }
+      },
+      "government_verification_requirements": [
+        {
+          "source_id": "ap_meebhoomi",
+          "source_name": "MeeBhoomi - Andhra Pradesh Land Records",
+          "official_url": "https://meebhoomi.ap.gov.in/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_igrs",
+          "source_name": "Andhra Pradesh Registration and Stamps Department",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "registration_number",
+            "registration_year",
+            "sro"
+          ],
+          "missing_identifiers": [
+            "sro"
+          ],
+          "provided_identifiers": {
+            "registration_number": "SYN-2025-001",
+            "registration_year": 2025
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_encumbrance_certificate",
+          "source_name": "Andhra Pradesh Encumbrance Certificate",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "sro",
+            "village",
+            "survey_number",
+            "document_number",
+            "date_range"
+          ],
+          "missing_identifiers": [
+            "sro",
+            "document_number",
+            "date_range"
+          ],
+          "provided_identifiers": {
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_section_22a",
+          "source_name": "Section 22-A Prohibited Properties - West Godavari",
+          "official_url": "https://westgodavari.ap.gov.in/prohibited-properties-u-s-22a-registration/",
+          "status": "ready_for_user_assisted_check",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "district",
+            "mandal",
+            "village",
+            "survey_number"
+          ],
+          "missing_identifiers": [],
+          "provided_identifiers": {
+            "district": "Krishna",
+            "mandal": "Penamaluru",
+            "village": "Yanamalakuduru",
+            "survey_number": "123/2"
+          },
+          "automation_permission": null,
+          "message": "Open the official source and complete the check manually. Record the result and evidence for review.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_apdpms",
+          "source_name": "Andhra Pradesh Development Permission Management System",
+          "official_url": "https://portal.apdpms.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "missing_identifiers": [
+            "application_number",
+            "local_body",
+            "property_location"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_rera",
+          "source_name": "Andhra Pradesh Real Estate Regulatory Authority",
+          "official_url": null,
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "missing_identifiers": [
+            "project_registration_number",
+            "project_name",
+            "promoter_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ap_municipal_tax",
+          "source_name": "Andhra Pradesh Commissioner and Director of Municipal Administration",
+          "official_url": "https://cdma.ap.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "missing_identifiers": [
+            "urban_local_body",
+            "assessment_number",
+            "property_owner_or_address"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        },
+        {
+          "source_id": "ecourts",
+          "source_name": "eCourts - Andhra Pradesh District Courts",
+          "official_url": "https://ecourts.gov.in/",
+          "status": "missing_required_information",
+          "access_mode": "user_assisted",
+          "required_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "missing_identifiers": [
+            "case_number",
+            "party_name",
+            "court_name"
+          ],
+          "provided_identifiers": {},
+          "automation_permission": null,
+          "message": "Provide the missing property identifiers.",
+          "live_retrieval_performed": false
+        }
+      ],
+      "recommended_next_steps": [
+        "Complete the listed government checks through the applicable official channels.",
+        "Obtain an up-to-date encumbrance certificate and verify mortgage and release references.",
+        "Have legal ownership, title continuity and unresolved legal issues reviewed by a qualified professional."
+      ],
+      "limitations": [
+        "No live government retrieval was performed by this pipeline.",
+        "Government checks are prepared for user-assisted verification.",
+        "Document extraction and identifier matching do not establish legal ownership.",
+        "Missing evidence is not proof that a legal or financial issue exists.",
+        "A missing mortgage release entry does not establish that a mortgage remains active.",
+        "Valuation is indicative and depends only on supplied inputs; it is not a certified valuation.",
+        "Findings require review against original documents and authoritative records."
+      ],
+      "live_government_retrieval_performed": false
+    },
+    "synthetic_demo_only": true
+  }
+}
