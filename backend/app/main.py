@@ -74,3 +74,6 @@ app.include_router(review33_router, prefix="/api/v1")
 
 from app.api.report34 import router as report34_router
 app.include_router(report34_router, prefix="/api/v1")
+
+from app.api.district_lookup import router as district_router
+app.include_router(district_router, prefix="/api/v1")
