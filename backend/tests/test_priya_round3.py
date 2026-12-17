@@ -1,5 +1,6 @@
 
 import io
+import json
 import unittest
 from unittest.mock import patch
 
@@ -340,6 +341,103 @@ class TestPriyaRound3(unittest.TestCase):
 
         self.assertEqual(len(valid), 1)
         self.assertEqual(invalid, [])
+
+    def test_14_general_assistant_blocks_unsafe_conclusions(self):
+        chunks = [{
+            "chunk_id": "K1",
+            "content": "The record identifies Ravi Kumar as the recorded owner.",
+            "source": "Synthetic test knowledge",
+            "jurisdiction": "Andhra Pradesh",
+            "category": "Ownership",
+        }]
+
+        unsafe_answers = [
+            "I can guarantee legal ownership.",
+            "This document is fraudulent.",
+            "The property has clear title.",
+        ]
+
+        for unsafe_answer in unsafe_answers:
+            response = json.dumps({
+                "answer": unsafe_answer,
+                "citations": [{
+                    "chunk_id": "K1",
+                    "quote": "The record identifies Ravi Kumar as the recorded owner.",
+                }],
+                "limitations": [],
+            })
+
+            with self.subTest(answer=unsafe_answer):
+                with patch(
+                    "app.ai.general_assistant.generate_text",
+                    return_value=response,
+                ):
+                    result = answer_general_query(
+                        "Who is the recorded owner of this property?",
+                        chunks,
+                    )
+
+                self.assertEqual(len(result["citations"]), 1)
+                self.assertIn(
+                    "blocked an unsupported conclusion",
+                    " ".join(result["limitations"]),
+                )
+                self.assertNotEqual(result["answer"], unsafe_answer)
+                self.assertTrue(result["is_property_related"])
+
+    def test_15_general_assistant_returns_insufficient_without_citations(self):
+        chunks = [{
+            "chunk_id": "K1",
+            "content": "The record identifies Ravi Kumar.",
+            "source": "Synthetic test knowledge",
+        }]
+
+        response = json.dumps({
+            "answer": "The property is legally clear.",
+            "citations": [],
+            "limitations": [],
+        })
+
+        with patch(
+            "app.ai.general_assistant.generate_text",
+            return_value=response,
+        ):
+            result = answer_general_query(
+                "Is this property legally clear?",
+                chunks,
+            )
+
+        self.assertEqual(result["citations"], [])
+        self.assertIn("insufficient", result["answer"].lower())
+        self.assertTrue(result["is_property_related"])
+
+    def test_16_general_assistant_allows_negated_fraud_statement(self):
+        chunks = [{
+            "chunk_id": "K1",
+            "content": "The report does not establish that the document is fraudulent.",
+            "source": "Synthetic test knowledge",
+        }]
+
+        response = json.dumps({
+            "answer": "The document is not fraudulent based on the supplied evidence.",
+            "citations": [{
+                "chunk_id": "K1",
+                "quote": "The report does not establish that the document is fraudulent.",
+            }],
+            "limitations": [],
+        })
+
+        with patch(
+            "app.ai.general_assistant.generate_text",
+            return_value=response,
+        ):
+            result = answer_general_query(
+                "Is this property document fraudulent?",
+                chunks,
+            )
+
+        self.assertIn("not fraudulent", result["answer"].lower())
+        self.assertEqual(len(result["citations"]), 1)
 
     def test_14_document_pipeline_digital_pdf(self):
         pdf_bytes = create_digital_pdf()

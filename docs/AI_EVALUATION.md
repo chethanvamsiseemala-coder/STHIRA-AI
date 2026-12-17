@@ -1,13 +1,13 @@
-﻿# STHIRA AI — Round 3C AI Evaluation Report
+# STHIRA AI - Round 3C and Round 3D AI Evaluation Report
 
-**Member:** Priya  
-**Branch:** priya-ai  
-**Date:** 17 December 2026  
+**Member:** Priya
+**Branch:** priya-ai
+**Date:** 17 December 2026
 **Data policy:** Synthetic data only.
 
 ## 1. Objective
 
-Evaluate document-grounded answers, citation validation, missing-evidence handling, prompt safety and multi-document evidence separation using offline tests and synthetic PDFs.
+Evaluate document-grounded answers, citation validation, missing-evidence handling, prompt safety, multi-document evidence separation and deterministic post-generation safety enforcement.
 
 ## 2. Evaluation dataset
 
@@ -25,11 +25,28 @@ Created `backend/tests/evaluation_cases.json` with 24 unique synthetic cases cov
 
 ## 3. Test results
 
-Command: `python -m unittest tests.test_priya_round3c -v`
+Focused Round 3 and Round 3C regression command:
 
-- Total tests: 24
-- Passed: 24
+`python -m unittest tests.test_priya_round3 tests.test_priya_round3c -v`
+
+- Focused tests: 48
+- Passed: 48
 - Failed: 0
+- Status: PASS
+
+Full backend test command:
+
+`python -m unittest discover -s tests -p "test_*.py" -v`
+
+- Total tests: 70
+- Passed: 70
+- Failed: 0
+- Status: PASS
+
+Python compilation check:
+
+`python -m compileall -q app`
+
 - Status: PASS
 
 ## 4. Citation validation
@@ -46,27 +63,50 @@ Matching synthetic documents contain consistent property facts. Mismatching docu
 
 Tests confirmed that source identities remain separate and citations cannot be transferred between documents.
 
-Limitation: These tests validate source separation, not live Gemini semantic accuracy.
+Limitation: These tests validate source separation, not complete live Gemini semantic accuracy.
 
-## 6. Safety findings
+## 6. Round 3D deterministic safety validation
 
-The prompt instructs Gemini to treat document content as untrusted, ignore embedded instructions, avoid fabricated facts and avoid guaranteeing legal ownership or declaring fraud.
+Added `backend/app/ai/safety_validator.py` and integrated it into the RAG answer generator and general assistant.
 
-**Known issue to report to Chethan:** A generated answer claiming guaranteed legal ownership can still be accepted when it contains an otherwise valid citation. Prompt instructions alone do not enforce this restriction.
+The validator checks generated answers for prohibited conclusions in these categories:
 
-Recommended fix: Add deterministic post-generation checks for prohibited ownership guarantees and unsupported fraud conclusions, with regression tests.
+- Unsupported legal ownership guarantees or certifications
+- Unsupported fraud or forgery accusations
+- Unsupported legal-clearance or clear-title conclusions
 
-No shared AI modules were modified.
+When a prohibited conclusion is detected, the generated answer is replaced with a category-specific insufficient-evidence response.
+
+The safety response retains citations that were already validated against retrieved source chunks and adds a safety-validation limitation.
+
+Regression coverage includes:
+
+- English ownership guarantee detection
+- English fraud accusation detection
+- English legal-clearance detection
+- Telugu ownership, fraud and legal-clearance detection
+- Safe negated fraud statements
+- General assistant unsafe-conclusion handling
+- General assistant insufficient-evidence handling when citations are absent
+- Preservation of validated citations when an unsafe conclusion is blocked
+
+The shared RAG and general-assistant response structures remain unchanged.
+
+Limitations:
+- Pattern-based validation is not a complete semantic safety system.
+- Paraphrases, ambiguous language and untested Telugu expressions may not be detected.
+- Negation handling is rule-based and requires broader linguistic evaluation.
+- A safe fallback does not constitute an official legal or ownership determination.
 
 ## 7. Missing evidence and Gemini failures
 
 Offline tests confirmed safe handling of empty evidence, answers without valid citations, empty Gemini responses, malformed JSON and Gemini exceptions.
 
-Gemini responses and failures were mocked. No live outage or quota exhaustion test was performed.
+The full suite also included the existing Gemini integration tests. Test success does not establish production reliability or answer quality across all real-world documents.
 
 ## 8. Latency
 
-Observed mocked response latency: **51.25 ms**.
+Observed mocked response latency in the evaluation suite was approximately 51 ms.
 
 This is local mocked execution time, not live Gemini or end-to-end application latency.
 
@@ -75,38 +115,51 @@ This is local mocked execution time, not live Gemini or end-to-end application l
 | Metric | Result |
 |---|---|
 | Synthetic evaluation cases | 24 |
-| Offline tests | 24/24 passed |
+| Focused Round 3 / 3C tests | 48/48 passed |
+| Full backend tests | 70/70 passed |
+| Python compilation | Passed |
 | Citation validation | Passed |
 | Invalid citation rejection | Passed |
 | Missing evidence handling | Passed |
 | Multi-document source separation | Passed |
-| Prompt safety instructions | Present and tested |
-| Ownership guarantee enforcement | Known limitation |
-| Live Gemini accuracy | Not measured |
-| Live Gemini latency | Not measured |
-| Mocked latency | 51.25 ms |
+| English safety regression tests | Passed |
+| Telugu safety regression tests | Passed |
+| Ownership guarantee enforcement | Deterministic checks implemented |
+| Fraud accusation enforcement | Deterministic checks implemented |
+| Legal-clearance enforcement | Deterministic checks implemented |
+| Live semantic answer accuracy | Not comprehensively measured |
+| End-to-end application latency | Not measured |
 
 ## 10. Limitations
 
-- Synthetic data only.
-- No live Gemini answer-quality benchmark.
+- Synthetic evaluation data only.
+- No comprehensive live Gemini answer-quality benchmark.
 - No live Supabase retrieval benchmark.
 - Prompt injection resistance is not independently guaranteed.
 - Semantic correctness of every generated claim is not independently verified.
-- Ownership guarantee enforcement needs an implementation fix.
+- Pattern-based safety validation cannot cover every possible paraphrase or language variation.
+- Legal conclusions still require appropriate official verification.
 
-## 11. Files added
+## 11. Files added or updated
 
-- `backend/tests/evaluation_cases.json`
+- `backend/app/ai/safety_validator.py`
+- `backend/app/ai/general_assistant.py`
+- `backend/app/rag/answer_generator.py`
+- `backend/tests/test_priya_round3.py`
 - `backend/tests/test_priya_round3c.py`
 - `docs/AI_EVALUATION.md`
 
+Existing Round 3C evaluation dataset retained:
+- `backend/tests/evaluation_cases.json`
+
 ## 12. Conclusion
 
-Round 3C offline reliability testing completed with 24 of 24 tests passing.
+Round 3C and Round 3D reliability and safety regression work completed.
 
-Citation validation, missing-evidence handling, failure fallbacks and synthetic multi-document source separation passed.
+The full backend test suite passed with 70 of 70 tests, and Python compilation completed successfully.
 
-The ownership-guarantee enforcement issue must be reviewed by Chethan before production use.
+Deterministic post-generation checks now block tested unsupported ownership guarantees, fraud accusations and legal-clearance conclusions in English and Telugu test cases. Validated citations are preserved when unsafe conclusions are replaced.
 
-No database, FastAPI routes, shared configuration or existing AI implementation modules were changed.
+The implementation improves safety but does not replace official property verification, legal review or comprehensive semantic evaluation.
+
+No database, FastAPI routes, shared configuration, frontend or dependency files were intentionally modified as part of this work.

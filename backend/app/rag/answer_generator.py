@@ -3,6 +3,7 @@ import json
 import re
 
 from app.ai.gemini_client import generate_text
+from app.ai.safety_validator import apply_answer_safety
 
 
 def _empty_result(
@@ -272,12 +273,23 @@ UNTRUSTED DOCUMENT EVIDENCE:
                 "No valid supporting citations could be verified."
             )
 
-        return {
-            "answer": answer,
-            "citations": citations,
-            "insufficient_evidence": insufficient,
-            "limitations": limitations,
-        }
+        result = apply_answer_safety(
+            answer,
+            citations,
+            limitations,
+        )
+
+        result["insufficient_evidence"] = (
+            insufficient or result["insufficient_evidence"]
+        )
+
+        if result["insufficient_evidence"] and not result["answer"]:
+            result["answer"] = (
+                "There is insufficient verified evidence "
+                "to provide a reliable answer."
+            )
+
+        return result
 
     except Exception as exc:
         return _empty_result(
