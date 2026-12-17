@@ -68,3 +68,6 @@ app.include_router(processing_router, prefix="/api/v1")
 
 from app.api.document_chat import router as document_chat_router
 app.include_router(document_chat_router, prefix="/api/v1")
+
+from app.api.review33 import router as review33_router
+app.include_router(review33_router, prefix="/api/v1")
