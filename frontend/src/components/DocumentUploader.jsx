@@ -57,6 +57,8 @@ export default function DocumentUploader({
   investigationId,
   maxFileSizeMB = 20,
   onUploadComplete,
+  onUploadStateChange,
+  onProcessingStateChange,
 }) {
   const [file, setFile] = useState(null);
   const [dragging, setDragging] = useState(false);
@@ -82,6 +84,10 @@ export default function DocumentUploader({
 
   const inputRef = useRef(null);
   const processingLock = useRef(false);
+
+  useEffect(() => {
+  onProcessingStateChange?.(processing);
+}, [processing, onProcessingStateChange]);
 
   const maxBytes =
     Math.min(Number(maxFileSizeMB) || 20, 20) * 1024 * 1024;
@@ -183,9 +189,10 @@ export default function DocumentUploader({
     }
 
     setError("");
-    setSuccess("");
-    setUploading(true);
-    setUploadProgress(0);
+setSuccess("");
+setUploading(true);
+onUploadStateChange?.(true);
+setUploadProgress(0);
 
     try {
       const formData = new FormData();
@@ -218,8 +225,9 @@ export default function DocumentUploader({
         uploadError.message || "Document upload failed."
       );
     } finally {
-      setUploading(false);
-    }
+  setUploading(false);
+  onUploadStateChange?.(false);
+}
   }
 
   async function startProcessing(consentAlreadyConfirmed = false) {
