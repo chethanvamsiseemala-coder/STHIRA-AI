@@ -2,6 +2,7 @@
 """Automated tests for STHIRA AI Round 3C synthetic demo scenarios."""
 
 import json
+import tempfile
 import unittest
 
 from backend.demo.round3c_demo import (
@@ -13,10 +14,16 @@ from app.verification.verification_pipeline import run_verification
 
 
 class TestRound3CDemo(unittest.TestCase):
-
     @classmethod
     def setUpClass(cls):
-        cls.manifest = run_all_demos()
+        cls.temp_dir = tempfile.TemporaryDirectory(
+            prefix="sthira_round3c_test_"
+        )
+        cls.addClassCleanup(cls.temp_dir.cleanup)
+
+        cls.manifest = run_all_demos(
+            output_dir=cls.temp_dir.name
+        )
 
     def get_result(self, scenario_id):
         return self.manifest[scenario_id]["actual_pipeline_result"]
