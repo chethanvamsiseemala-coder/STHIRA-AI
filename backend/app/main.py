@@ -77,3 +77,6 @@ app.include_router(report34_router, prefix="/api/v1")
 
 from app.api.district_lookup import router as district_router
 app.include_router(district_router, prefix="/api/v1")
+
+from app.api.general_query import router as general_query_router
+app.include_router(general_query_router, prefix="/api/v1")
