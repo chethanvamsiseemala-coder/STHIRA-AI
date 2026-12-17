@@ -115,7 +115,7 @@ def convert_to_square_yards(value, unit):
     if not amount.is_finite() or amount < 0:
         raise ValueError("Land area must be a finite, non-negative number.")
 
-    unit_key = re.sub(r"\s+", " ", str(unit).strip().casefold())
+    unit_key = re.sub(r"\s+", " ", str(unit).strip().casefold().replace("_", " "))
 
     factor = _UNIT_FACTORS.get(unit_key)
     if factor is None:
